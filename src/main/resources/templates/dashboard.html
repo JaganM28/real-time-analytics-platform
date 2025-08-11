@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Analytics Dashboard</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #dddddd; text-align: left; padding: 8px; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<h1>Analytics Dashboard</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>User ID</th>
+        <th>Detected Pattern</th>
+        <th>Event Timestamp</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="result : ${results}">
+        <td th:text="${result.id}">1</td>
+        <td th:text="${result.userId}">user-123</td>
+        <td th:text="${result.detectedPattern}">page_view</td>
+        <td th:text="${result.eventTimestamp}">2025-08-10...</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
